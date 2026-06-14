@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { getCollection, KES, collections } from "@/lib/products";
+import { getCollection, KES, collections, type Product } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import { ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
@@ -50,7 +50,7 @@ function CollectionPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-20 md:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {c.products.map((p) => (
+          {c.products.map((p: Product) => (
             <article key={p.id} className="group overflow-hidden rounded-lg border border-border bg-card shadow-elegant">
               <div className="aspect-square overflow-hidden">
                 <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
