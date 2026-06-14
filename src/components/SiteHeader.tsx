@@ -7,7 +7,7 @@ import { useState } from "react";
 
 export function SiteHeader() {
   const { count } = useCart();
-  const { theme, toggle } = useTheme();
+  const { theme, toggle, mounted } = useTheme();
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur">
@@ -42,7 +42,7 @@ export function SiteHeader() {
             aria-label="Toggle theme"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-gold hover:text-gold transition-colors"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {mounted && theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
           <Link to="/cart" className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-gold hover:text-gold transition-colors">
             <ShoppingBag className="h-4 w-4" />
