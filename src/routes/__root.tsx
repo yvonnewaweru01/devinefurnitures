@@ -14,7 +14,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Toaster } from "@/components/ui/sonner";
-import { ThemeProvider } from "@/components/ThemeProvider";
 
 function NotFoundComponent() {
   return (
@@ -27,7 +26,7 @@ function NotFoundComponent() {
         </p>
         <div className="mt-6">
           <Link
-            to="/home"
+            to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
@@ -64,12 +63,12 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           >
             Try again
           </button>
-          <Link
-            to="/home"
+          <a
+            href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
-          </Link>
+          </a>
         </div>
       </div>
     </div>
@@ -84,10 +83,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Devine Furnitures — Class. Craft. Elegance." },
       { name: "description", content: "Devine Furnitures crafts elegant home furniture — coffee tables, consoles, sofas, bar stools, TV stands and mirrors. Nairobi." },
       { name: "author", content: "Devine Furnitures" },
-      { property: "og:title", content: "Devine Furnitures" },
-      { property: "og:description", content: "Handcrafted home furniture in Nairobi. Beige, brown and gold elegance." },
+      { property: "og:title", content: "Devine Furnitures — Class. Craft. Elegance." },
+      { property: "og:description", content: "Devine Furnitures crafts elegant home furniture — coffee tables, consoles, sofas, bar stools, TV stands and mirrors. Nairobi." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Devine Furnitures — Class. Craft. Elegance." },
+      { name: "twitter:description", content: "Devine Furnitures crafts elegant home furniture — coffee tables, consoles, sofas, bar stools, TV stands and mirrors. Nairobi." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/abcf33ff-a26a-4cfb-9649-12e05475144b/id-preview-96075e9e--d3a5f85f-aa73-4388-817c-b63451147b22.lovable.app-1781431590419.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/abcf33ff-a26a-4cfb-9649-12e05475144b/id-preview-96075e9e--d3a5f85f-aa73-4388-817c-b63451147b22.lovable.app-1781431590419.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -106,18 +109,6 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                const theme = localStorage.getItem('devine-theme');
-                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.add('dark');
-                }
-              })();
-            `,
-          }}
-        />
         <HeadContent />
       </head>
       <body>
@@ -133,16 +124,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <div className="flex min-h-screen flex-col bg-background text-foreground">
-          <SiteHeader />
-          <main className="flex-1">
-            <Outlet />
-          </main>
-          <SiteFooter />
-          <Toaster position="top-center" />
-        </div>
-      </ThemeProvider>
+      <div className="flex min-h-screen flex-col bg-background text-foreground">
+        <SiteHeader />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <SiteFooter />
+        <Toaster position="top-center" />
+      </div>
     </QueryClientProvider>
   );
 }
