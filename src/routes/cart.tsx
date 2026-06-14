@@ -24,7 +24,7 @@ function CartPage() {
           <p className="mt-4 font-serif text-2xl">Your cart is empty.</p>
           <p className="mt-1 text-sm text-muted-foreground">Begin with a collection.</p>
           <Button asChild className="mt-6 bg-gradient-gold text-gold-foreground shadow-gold">
-            <Link to="/">Browse Collections</Link>
+            <Link to="/home">Browse Collections</Link>
           </Button>
         </div>
       ) : (
@@ -68,7 +68,7 @@ function CartPage() {
               Checkout
             </Button>
             <Button asChild variant="outline" className="mt-2 w-full">
-              <Link to="/">Continue shopping</Link>
+              <Link to="/home">Continue shopping</Link>
             </Button>
           </aside>
         </div>
