@@ -1,4 +1,5 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,7 +35,7 @@ function LoginPage() {
           onSubmit={(e) => {
             e.preventDefault();
             toast.success(mode === "in" ? "Signed in" : "Account created");
-            navigate({ to: "/" });
+            navigate({ to: "/home" });
           }}
           className="mt-8 space-y-4"
         >
@@ -63,7 +64,7 @@ function LoginPage() {
           </button>
         </p>
         <p className="mt-2 text-center text-xs text-muted-foreground">
-          <Link to="/" className="hover:text-gold">← Back to home</Link>
+          <Link to="/home" className="hover:text-gold">← Back to home</Link>
         </p>
       </div>
     </div>
