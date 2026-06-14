@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { ShoppingBag, Menu } from "lucide-react";
+import { ShoppingBag, Menu, Sun, Moon } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { LOGO, collections } from "@/lib/products";
+import { useTheme } from "@/components/ThemeProvider";
 import { useState } from "react";
 
 export function SiteHeader() {
   const { count } = useCart();
+  const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur">
