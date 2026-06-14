@@ -27,7 +27,7 @@ export const Route = createFileRoute("/collection/$slug")({
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-4 py-24 text-center">
       <h1 className="font-serif text-4xl">Collection not found</h1>
-      <Link to="/" className="mt-4 inline-block text-gold hover:underline">← Back home</Link>
+      <Link to="/home" className="mt-4 inline-block text-gold hover:underline">← Back home</Link>
     </div>
   ),
 });
