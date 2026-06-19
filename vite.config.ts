@@ -5,8 +5,10 @@
 //     error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-
 export default defineConfig({
+  // Force-enable the nitro deploy plugin outside Lovable's own build environment
+  // (e.g. on Cloudflare's CI), since it's otherwise skipped when no Lovable context is detected.
+  nitro: true,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
